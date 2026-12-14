@@ -266,7 +266,7 @@ class WebPRM(BaseModel):
                 response = self.llm.invoke(message)
                 total_input_tokens = response.response_metadata["token_usage"]["prompt_tokens"]
                 total_output_tokens = response.response_metadata["token_usage"]["completion_tokens"]
-                total_cost = self.input_token_cost * total_input_tokens / 1000000 + self.output_token_cost * total_output_tokens / 1000000  
+                total_cost += self.input_token_cost * total_input_tokens / 1000000 + self.output_token_cost * total_output_tokens / 1000000  
                 logprobs = response.response_metadata["logprobs"]["content"]
                 response_list.append(
                     {
