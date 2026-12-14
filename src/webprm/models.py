@@ -278,7 +278,7 @@ class WebPRM(BaseModel):
                 print(f"Error: {e}")
                 response_list.append(
                     {
-                        "response": response.content,
+                        "response": "",
                         "judge_probs": []
                     }
                 )
